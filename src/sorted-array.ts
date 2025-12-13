@@ -2,6 +2,7 @@
 abstract class ASortedArray<T> extends Array<T>
 {
 	public distinct = false
+	public equal:   ((item1: T, item2: T) => boolean) | undefined
 
 	constructor(...items: T[])
 	{
@@ -45,19 +46,19 @@ export class SortedArray<T> extends ASortedArray<T>
 	includes(searchElement: T)
 	{
 		const left = this.#leftOf(searchElement)
-		return this[left] === searchElement
+		return this.equal?.(this[left], searchElement) ?? (this[left] === searchElement)
 	}
 
 	indexOf(searchElement: T)
 	{
 		const left = this.#leftOf(searchElement)
-		return (this[left] === searchElement) ? left : -1
+		return (this.equal?.(this[left], searchElement) ?? (this[left] === searchElement)) ? left : -1
 	}
 
 	insert(item: T)
 	{
 		const left = this.#leftOf(item)
-		if (this.distinct && (this[left] === item)) {
+		if (this.distinct && (this.equal?.(this[left], item) ?? (this[left] === item))) {
 			return
 		}
 		this.splice(left, 0, item)
@@ -102,19 +103,19 @@ export class SortedArrayBy<T extends { [index: number | string]: any }> extends 
 	includes(searchElement: T)
 	{
 		const left = this.#leftOf(searchElement)
-		return this[left] === searchElement
+		return this.equal?.(this[left], searchElement) ?? (this[left] === searchElement)
 	}
 
 	indexOf(searchElement: any)
 	{
 		const left = this.#leftOf(searchElement)
-		return (this[left] === searchElement) ? left : -1
+		return (this.equal?.(this[left], searchElement) ?? (this[left] === searchElement)) ? left : -1
 	}
 
 	insert(item: any)
 	{
 		const left = this.#leftOf(item)
-		if (this.distinct && (this[left] === item)) {
+		if (this.distinct && (this.equal?.(this[left], item) ?? (this[left] === item))) {
 			return
 		}
 		this.splice(left, 0, item)
@@ -124,7 +125,7 @@ export class SortedArrayBy<T extends { [index: number | string]: any }> extends 
 	isSorted()
 	{
 		const compareBy = this.compareBy
-		const length = this.length
+		const length    = this.length
 		for (let index = 1; index < length; index ++) {
 			if (this[index][compareBy] < this[index - 1][compareBy]) return false
 		}
@@ -179,7 +180,7 @@ export class SortedArrayCompareFn<T> extends ASortedArray<T>
 	insert(insert: T)
 	{
 		const left = this.#leftOf(insert)
-		if (this.distinct && (this[left] === insert)) {
+		if (this.distinct && (this.equal?.(this[left], insert) ?? (this[left] === insert))) {
 			return
 		}
 		this.splice(left, 0, insert)
