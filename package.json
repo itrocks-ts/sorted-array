@@ -20,6 +20,9 @@
 	"files": [
 		"LICENSE",
 		"README.md",
+		"cjs",
+		"esm",
+		"!*.map",
 		"*.d.ts",
 		"*.js"
 	],
@@ -51,5 +54,5 @@
 		"build:cjs": "tsc -p tsconfig.cjs.json",
 		"build:esm": "tsc -p tsconfig.esm.json && cp esm/* ./"
 	},
-	"version": "0.1.1"
+	"version": "0.1.2"
 }
