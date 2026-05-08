@@ -5,20 +5,21 @@
 	},
 	"description": "Array subclasses that remain continuously sorted on insert() or push() calls, featuring optimized includes() and indexOf()",
 	"devDependencies": {
-		"typescript": "~5.9"
+		"typescript": "^6.0"
 	},
 	"engines": {
-		"node": ">=18"
+		"node": ">=24"
 	},
 	"exports": {
-		"import": "./esm/sorted-array.js",
-		"require": "./cjs/sorted-array.js"
+		".": {
+			"import": "./esm/sorted-array.js",
+			"require": "./cjs/sorted-array.js"
+		},
+		"./sorted-array.js": "./sorted-array.js"
 	},
 	"files": [
 		"LICENSE",
 		"README.md",
-		"*/*.d.ts",
-		"*/*.js",
 		"*.d.ts",
 		"*.js"
 	],
@@ -40,7 +41,6 @@
 		"sorted"
 	],
 	"license": "ISC",
-	"module": "./sorted-array.js",
 	"name": "@itrocks/sorted-array",
 	"repository": {
 		"type": "git",
@@ -51,6 +51,5 @@
 		"build:cjs": "tsc -p tsconfig.cjs.json",
 		"build:esm": "tsc -p tsconfig.esm.json && cp esm/* ./"
 	},
-	"types": "./sorted-array.d.ts",
-	"version": "0.1.0"
+	"version": "0.1.1"
 }
