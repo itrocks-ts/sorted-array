@@ -5,7 +5,7 @@
 	},
 	"description": "Array subclasses that remain continuously sorted on insert() or push() calls, featuring optimized includes() and indexOf()",
 	"devDependencies": {
-		"typescript": "^6.0"
+		"typescript": "^7.0"
 	},
 	"engines": {
 		"node": ">=24"
@@ -54,5 +54,5 @@
 		"build:cjs": "tsc -p tsconfig.cjs.json",
 		"build:esm": "tsc -p tsconfig.esm.json && cp esm/* ./"
 	},
-	"version": "0.1.2"
+	"version": "0.1.3"
 }
