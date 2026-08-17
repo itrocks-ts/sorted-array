@@ -52,7 +52,7 @@
 	"scripts": {
 		"build": "npm run build:cjs && npm run build:esm",
 		"build:cjs": "tsc -p tsconfig.cjs.json",
-		"build:esm": "tsc -p tsconfig.esm.json && cp esm/* ./"
+		"build:esm": "tsc -p tsconfig.esm.json && node -e \"const fs=require('node:fs'),path=require('node:path');for(const file of fs.readdirSync('esm'))fs.copyFileSync(path.join('esm',file),file)\""
 	},
-	"version": "0.1.3"
+	"version": "0.2.0"
 }
